@@ -15,7 +15,7 @@ stage=$(mktemp -d)
 mkdir "$stage/Payload"
 ditto Derived/Build/Products/Release-iphoneos/Nox.app "$stage/Payload/Nox.app"
 ext="$stage/Payload/Nox.app/PlugIns/NoxSafari.appex"
-for file in Web/*; do
+for file in ../Web/*; do
   test -s "$ext/$(basename "$file")"
 done
 test -s "$ext/NoxSafari"
