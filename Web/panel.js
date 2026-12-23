@@ -70,6 +70,18 @@ $("template").onclick = () => {
   preview();
 };
 $("add").onclick = () => edit();
+$("import").onclick = () => $("file").click();
+$("file").onchange = async () => {
+  const file = $("file").files[0];
+  $("file").value = "";
+  if (!file) return;
+  try {
+    if (!/\.js$/i.test(file.name) || file.size > 2000000) throw Error("Selecione um .js de até 2 MB.");
+    const code = new TextDecoder("utf-8", {fatal:true}).decode(await file.arrayBuffer());
+    inspectScript(code);
+    edit({code, source:file.name});
+  } catch (e) { warn(e); }
+};
 $("cancel").onclick = () => list().catch(warn);
 $("code").oninput = preview;
 $("save").onclick = async () => {

@@ -2,11 +2,18 @@
 
 <img src="Icon.png" width="96" alt="Nox">
 
-Gerenciador de userscripts em português para Safari no iOS 16 ou posterior. O app mostra a configuração e o painel da extensão guarda a biblioteca localmente.
+Gerenciador de userscripts em português para Safari no iOS 16 ou posterior. O app baixa e importa userscripts, guarda uma biblioteca local e oferece um catálogo HTTPS. O painel da extensão mantém sua própria lista de scripts instalados.
 
 ## Baixar o IPA
 
 Em [Actions](https://github.com/joazinhojaoo96-blip/Nox/actions/workflows/ios.yml), abra uma execução concluída com sucesso e baixe **Nox-iOS-unsigned** em **Artifacts** com sua conta do GitHub. Extraia o ZIP para obter Nox.ipa. O pacote inclui NoxSafari.appex. Para uso no aparelho, assine ambos os alvos com perfis compatíveis.
+
+## Usar o Baixador e Userscripts
+
+- **Baixador:** cole uma URL HTTPS direta ou com redirecionamento HTTPS que retorne um userscript válido. Páginas HTML não são scripts.
+- **Importar Userscript:** selecione um arquivo `.js` pelo app Arquivos, confira seu código e salve na biblioteca.
+- **Userscripts:** consulte os scripts salvos e busque no catálogo JSON curado (`catalog.json`), servido pelo GitHub. Não é a API do Greasy Fork; o catálogo inicial contém exemplos para example.com.
+- Para ativar um script salvo, exporte-o para Arquivos, abra o painel Nox no Safari, toque em **Importar Userscript**, selecione o arquivo e confirme **Instalar**. A biblioteca nativa e a instalada no Safari ficam separadas; nenhuma importação executa código automaticamente. São necessárias as permissões normais da extensão no Safari.
 
 ## Experimentar
 

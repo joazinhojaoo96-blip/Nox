@@ -25,3 +25,17 @@ test("reject invalid or privileged scripts",()=>{
   for(const code of ["alert(1)",sample.replace("none","GM_download"),sample.replace("@match","@include"),sample.replace("https:","file:")])
     assert.throws(()=>inspectScript(code));
 });
+
+test("catalog contains valid examples",()=>{
+  const fs = require("node:fs");
+  const items = JSON.parse(fs.readFileSync("catalog.json","utf8"));
+  assert(items.length >= 3);
+  assert.equal(new Set(items.map(x=>x.id)).size, items.length);
+  for (const item of items) {
+    const url = new URL(item.url);
+    assert.equal(url.protocol, "https:");
+    assert.equal(url.hostname, "raw.githubusercontent.com");
+    const code = fs.readFileSync(url.pathname.split("/").at(-1),"utf8");
+    assert.deepEqual(inspectScript(code).include, ["https://example.com/*"]);
+  }
+});

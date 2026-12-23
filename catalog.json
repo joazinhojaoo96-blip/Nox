@@ -1,0 +1,23 @@
+[
+  {
+    "id": "night-example",
+    "name": "Modo noturno demonstrativo",
+    "description": "Adiciona o indicador de lua em example.com para testar a extensão.",
+    "author": "Nox",
+    "url": "https://raw.githubusercontent.com/joazinhojaoo96-blip/Nox/main/example.user.js"
+  },
+  {
+    "id": "reader-example",
+    "name": "Leitura confortável",
+    "description": "Aumenta o espaçamento e melhora a legibilidade em example.com.",
+    "author": "Nox",
+    "url": "https://raw.githubusercontent.com/joazinhojaoo96-blip/Nox/main/reader.user.js"
+  },
+  {
+    "id": "focus-example",
+    "name": "Destaque de links",
+    "description": "Destaca links ao receberem foco em example.com.",
+    "author": "Nox",
+    "url": "https://raw.githubusercontent.com/joazinhojaoo96-blip/Nox/main/focus.user.js"
+  }
+]
