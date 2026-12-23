@@ -1,0 +1,51 @@
+name: Nox
+options:
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CURRENT_PROJECT_VERSION: 1
+    MARKETING_VERSION: "1.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+targets:
+  Nox:
+    type: application
+    platform: iOS
+    sources: [App]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.joazinhojaoo96.nox
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Config/App.plist
+      properties:
+        CFBundleDisplayName: Nox
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+    dependencies:
+      - target: NoxSafari
+        embed: true
+  NoxSafari:
+    type: app-extension
+    platform: iOS
+    sources:
+      - Safari
+      - path: Web
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.joazinhojaoo96.nox.safari
+        SKIP_INSTALL: YES
+    info:
+      path: Config/Safari.plist
+      properties:
+        CFBundleDisplayName: Nox
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.Safari.web-extension
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).SafariWebExtensionHandler
+schemes:
+  Nox:
+    build:
+      targets:
+        Nox: all

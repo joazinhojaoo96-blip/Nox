@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Nox",
+  "version": "1.0",
+  "description": "Instale e gerencie userscripts no Safari.",
+  "icons": {
+    "128": "logo.png"
+  },
+  "action": {
+    "default_popup": "panel.html",
+    "default_icon": "logo.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "core.js",
+        "content.js"
+      ],
+      "run_at": "document_end"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nox • Scripts</title>
+<link rel="stylesheet" href="panel.css">
+<header><img src="logo.png" width="46" height="46" alt=""><strong>Nox</strong><button id="add">＋ Novo</button></header>
+<main>
+<section id="library">
+<h1>Meus scripts</h1>
+<div id="list"></div>
+<p>Recarregue o site após fazer alterações.</p>
+</section>
+<section hidden id="editor">
+<h1>Revisar script</h1>
+<p id="source"></p>
+<textarea id="code" aria-label="Código do userscript" autocapitalize="off" spellcheck="false" placeholder="Cole o código aqui"></textarea>
+<button id="template">Inserir cabeçalho</button>
+<h2 id="title"></h2>
+<pre id="scope"></pre>
+<p>Scripts podem ler e alterar dados das páginas indicadas. Instale apenas código de confiança.</p>
+<div class="actions"><button id="cancel">Cancelar</button><button class="primary" id="save">Instalar</button></div>
+</section>
+<p role="status" id="notice"></p>
+</main>
+<script src="core.js"></script>
+<script src="panel.js"></script>
+</html>
