@@ -1,0 +1,29 @@
+# Nox
+
+<img src="Icon.png" width="96" alt="Nox">
+
+Gerenciador de userscripts em português para Safari no iOS 16 ou posterior. O app mostra a configuração e o painel da extensão guarda a biblioteca localmente.
+
+## Baixar o IPA
+
+Em [Actions](https://github.com/joazinhojaoo96-blip/Nox/actions/workflows/ios.yml), abra uma execução concluída com sucesso e baixe **Nox-iOS-unsigned** em **Artifacts** com sua conta do GitHub. Extraia o ZIP para obter Nox.ipa. O pacote inclui NoxSafari.appex. Para uso no aparelho, assine ambos os alvos com perfis compatíveis.
+
+## Experimentar
+
+1. Abra o Nox uma vez. Em Ajustes › Apps › Safari › Extensões, ative o Nox. No iOS 16 e 17, comece em Ajustes › Safari.
+2. No Safari, abra [o exemplo](https://raw.githubusercontent.com/joazinhojaoo96-blip/Nox/main/example.user.js). Permita o acesso a raw.githubusercontent.com e recarregue a página.
+3. Toque em **Baixar no Nox**. Revise o código e os endereços. Use **Baixar .js** para salvar uma cópia ou **Instalar** para ativar o script.
+4. Abra [example.com](https://example.com/), autorize o Nox nesse domínio e recarregue. Procure a lua ao lado do título.
+5. No menu do Safari, abra Nox para editar, desativar ou excluir. Recarregue após alterações.
+
+Se o servidor força o download, mostra HTML ou o Safari não permite a extensão na página, use **＋ Novo** no painel para colar o código. Para um .js comum, insira o cabeçalho e ajuste @match ao endereço desejado.
+
+## Compatibilidade
+
+- Requer @name e @match, com @grant none ou sem permissões. Aceita @exclude e @exclude-match no formato de @match. Limite de 500 mil caracteres por script e armazenamento sujeito à cota do Safari.
+- Execução em document-end no contexto da página principal HTTP ou HTTPS. A política de conteúdo do site pode bloquear scripts inline. Sem suporte a GM_*, @require, @include ou atualizações automáticas.
+- Autorize somente os sites necessários. O código instalado pode ler e alterar dados da página. Remova o script e recarregue para interromper sua execução nas próximas visitas.
+
+## Desenvolvimento
+
+Em macOS com Xcode, XcodeGen e Node 22 ou posterior, execute `node --test tests/*.test.js` e `bash build.sh`. O script gera Nox.xcodeproj e build/Nox.ipa. Para executar no dispositivo pelo Xcode, selecione sua equipe em Signing & Capabilities para os dois alvos, ajuste os identificadores mantendo o prefixo comum e execute o esquema Nox.

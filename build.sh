@@ -15,7 +15,9 @@ stage=$(mktemp -d)
 mkdir "$stage/Payload"
 ditto Derived/Build/Products/Release-iphoneos/Nox.app "$stage/Payload/Nox.app"
 ext="$stage/Payload/Nox.app/PlugIns/NoxSafari.appex"
-test -s "$ext/manifest.json"
+for file in Web/*; do
+  test -s "$ext/$(basename "$file")"
+done
 test -s "$ext/NoxSafari"
 test -s "$stage/Payload/Nox.app/Nox"
 plutil -lint "$ext/Info.plist"

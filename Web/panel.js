@@ -56,6 +56,15 @@ function edit(s={}, key=null) {
   $("save").textContent = key ? "Salvar" : "Instalar";
   preview();
 }
+$("download").onclick = () => {
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([$("code").value], {type:"text/javascript;charset=utf-8"}));
+  link.download = "Nox.user.js";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+};
 $("template").onclick = () => {
   $("code").value = "// ==UserScript==\n// @name Meu script\n// @match https://example.com/*\n// @grant none\n// ==/UserScript==\n" + $("code").value;
   preview();

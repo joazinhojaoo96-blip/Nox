@@ -1,0 +1,7 @@
+build/
+Config/
+Nox.xcodeproj/
+App/Assets.xcassets/AppIcon.appiconset/Icon.png
+App/logo.png
+Web/logo.png
+.DS_Store
